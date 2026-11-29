@@ -1,0 +1,8 @@
+{
+  "name": "Biorreactor",
+  "description": "Diseño térmico e hidráulico de biorreactor con serpentín helicoidal para fermentación aeróbica, con ejecutable nativo Windows x64 sin conexión.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

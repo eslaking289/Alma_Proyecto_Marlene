@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#1d1c19"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="#2b2924" stroke="#f4ead3" stroke-width="10"/>
+  <!-- Motor & lid -->
+  <rect x="218" y="68" width="76" height="44" rx="8" fill="#1d1c19" stroke="#f4ead3" stroke-width="10"/>
+  <rect x="132" y="114" width="248" height="22" rx="6" fill="#f4ead3"/>
+  <!-- Vessel shell -->
+  <rect x="148" y="136" width="216" height="270" rx="14" fill="#1d1c19" stroke="#f4ead3" stroke-width="12"/>
+  <!-- Culture medium level -->
+  <rect x="158" y="208" width="196" height="190" rx="4" fill="#f5a524" fill-opacity="0.28"/>
+  <line x1="158" y1="208" x2="354" y2="208" stroke="#f5a524" stroke-width="6"/>
+  <!-- Agitator shaft & Rushton impellers -->
+  <line x1="256" y1="112" x2="256" y2="378" stroke="#f4ead3" stroke-width="10" stroke-linecap="round"/>
+  <line x1="206" y1="268" x2="306" y2="268" stroke="#f4ead3" stroke-width="10" stroke-linecap="round"/>
+  <line x1="206" y1="254" x2="206" y2="282" stroke="#f4ead3" stroke-width="9" stroke-linecap="round"/>
+  <line x1="306" y1="254" x2="306" y2="282" stroke="#f4ead3" stroke-width="9" stroke-linecap="round"/>
+  <line x1="206" y1="342" x2="306" y2="342" stroke="#f4ead3" stroke-width="10" stroke-linecap="round"/>
+  <line x1="206" y1="328" x2="206" y2="356" stroke="#f4ead3" stroke-width="9" stroke-linecap="round"/>
+  <line x1="306" y1="328" x2="306" y2="356" stroke="#f4ead3" stroke-width="9" stroke-linecap="round"/>
+  <!-- Helical cooling coil -->
+  <path d="M180 232 H332 M180 256 H332 M180 280 H332 M180 304 H332 M180 328 H332 M180 352 H332 M180 376 H332"
+        stroke="#6ec0d0" stroke-width="11" stroke-linecap="round"/>
+  <!-- Coolant inlet & outlet stubs -->
+  <path d="M332 376 H398" stroke="#6ec0d0" stroke-width="10" stroke-linecap="round"/>
+  <path d="M332 232 V102 H398" fill="none" stroke="#6ec0d0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Drain valve -->
+  <line x1="256" y1="406" x2="256" y2="444" stroke="#f4ead3" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="256" cy="446" r="14" fill="#2b2924" stroke="#f4ead3" stroke-width="9"/>
+</svg>
