@@ -2,6 +2,10 @@ node_modules/
 build/
 dist/
 coverage/
+dev-dist/
+native/build/
+native/webview2/
+native/resource.o
 .DS_Store
 *.log
 .env*
