@@ -10,6 +10,16 @@ Aplicación web progresiva y host Windows para simular el diseño térmico e hid
 
 El host requiere Windows x64 y WebView2 Runtime. El ejecutable no está firmado; SmartScreen puede mostrar una advertencia. Si descargaste el archivo de este repositorio, selecciona **Más información → Ejecutar de todas formas**. En equipos administrados esta opción puede estar bloqueada.
 
+## Abrir sin EXE
+
+Requiere Python 3.7 o posterior. Desde la carpeta del proyecto ejecuta:
+
+```bash
+python run.py
+```
+
+Se abrirá la aplicación en el navegador. Deja la ventana de terminal abierta y pulsa Ctrl+C para cerrarla. El lanzador usa la biblioteca estándar de Python y sirve la interfaz y los cálculos web existentes.
+
 ## Desarrollo
 
 Requisitos: Node.js y npm.
