@@ -14,6 +14,7 @@
 #include <shlobj.h>
 #include <shlwapi.h>
 #include <wchar.h>
+#include "EventToken.h"
 #include "WebView2.h"
 #include "resource.h"
 
