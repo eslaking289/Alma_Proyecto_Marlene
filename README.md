@@ -1,0 +1,59 @@
+# Biorreactor · Edición Retro
+
+Aplicación web progresiva y host nativo para Windows de un simulador de diseño térmico e hidráulico de biorreactor con serpentín helicoidal.
+
+![Lenguaje principal](https://img.shields.io/github/languages/top/eslaking289/Alma_Proyecto_Marlene)
+
+## Descargas
+
+- [Ejecutable Windows x64](./public/Biorreactor.exe?raw=true)
+- [Paquete portátil](./public/Biorreactor-Portable.zip?raw=true)
+- [HTML autónomo](./public/Biorreactor.html?raw=true)
+
+El ejecutable es portátil, no un instalador MSI. Requiere Windows x64 y WebView2 Runtime para abrir la vista nativa. El loader incluido no contiene el runtime. El binario no está firmado y Windows podría mostrar SmartScreen.
+
+## Requisitos
+
+- Node.js y npm compatibles con las versiones declaradas en `package.json`.
+- Windows x64 para el host nativo.
+- Para reconstruir el host desde Linux: MinGW-w64 x64, `windres`, `zip`, `unzip`, `curl`, Python 3 e ImageMagick/icotool.
+
+## Instalación y desarrollo
+
+```bash
+npm install
+npm run dev
+```
+
+Abre `http://localhost:3000`. Compila y valida tipos con:
+
+```bash
+npm run build
+npm run lint
+```
+
+Este repositorio no incluye actualmente pruebas automatizadas (`npm test` no está configurado).
+
+## Compilación nativa
+
+El código Win32/WebView2 está en `native/`; revisa `native/build.sh` y sus herramientas requeridas. La compilación reemplaza el ejecutable de `public/`.
+
+## Estructura
+
+- `src/`: interfaz React/TypeScript.
+- `public/`: recursos web, HTML autónomo y descargas.
+- `native/`: host nativo Windows, recursos y script de compilación.
+- `vite.config.ts`: configuración Vite y PWA.
+
+## Seguridad y configuración
+
+No hay credenciales necesarias para el uso cliente documentado. `.env.example` contiene marcadores de plantilla; nunca guardes secretos reales en Git.
+
+## Contribución
+
+Trabaja en una rama propia, ejecuta build y lint, y documenta las validaciones realizadas.
+
+## Licencia y contacto
+
+- Licencia: [COMPLETAR].
+- Autor o contacto: [COMPLETAR].
