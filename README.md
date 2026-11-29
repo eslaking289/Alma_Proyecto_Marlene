@@ -57,6 +57,10 @@ Trabaja en una rama propia, ejecuta build y lint, y documenta las validaciones r
 
 El ejecutable actual no está firmado. El flujo manual `.github/workflows/sign-windows.yml` firma el binario en la rama `audit/cleanup-improvements` cuando se configuran en GitHub Actions los secretos `WINDOWS_SIGNING_CERTIFICATE_BASE64` (certificado PFX codificado en Base64) y `WINDOWS_SIGNING_CERTIFICATE_PASSWORD`. Usa un certificado de firma emitido por una autoridad de confianza; los certificados autofirmados no resuelven el aviso. Aun firmado, SmartScreen puede advertir hasta que el editor y los archivos acumulen reputación.
 
+## Aviso de Microsoft Defender SmartScreen
+
+El ejecutable distribuido no está firmado. En la primera descarga, Windows puede mostrar «Windows protegió su PC». Si descargaste el archivo desde este repositorio y verificaste que sea el EXE esperado, selecciona **Más información → Ejecutar de todas formas**. Esta decisión se aplica a ese archivo en esa computadora; no desactives SmartScreen globalmente. En equipos administrados, la política de la organización puede impedir continuar. [Más información sobre la reputación de SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation).
+
 ## Licencia y contacto
 
 - Licencia: [COMPLETAR].
