@@ -115,6 +115,7 @@ echo "==> [6/6] Packaging portable ZIP archive..."
 TMP_ZIP_DIR="$(mktemp -d)"
 cp -f "$PUBLIC_DIR/Biorreactor.exe" "$TMP_ZIP_DIR/Biorreactor.exe"
 cp -f "$NATIVE_DIR/app.html" "$TMP_ZIP_DIR/Biorreactor.html"
+cp -f "$ROOT_DIR/README.md" "$TMP_ZIP_DIR/README.md"
 cat > "$TMP_ZIP_DIR/LEEME.txt" <<'EOF'
 Biorreactor con serpentin helicoidal - Edicion Portatil Windows x64
 ==================================================================
@@ -125,7 +126,7 @@ Biorreactor con serpentin helicoidal - Edicion Portatil Windows x64
 3. Tambien puedes abrir "Biorreactor.html" directamente en cualquier navegador moderno.
 EOF
 rm -f "$PUBLIC_DIR/Biorreactor-Portable.zip"
-(cd "$TMP_ZIP_DIR" && zip -q -9 "$PUBLIC_DIR/Biorreactor-Portable.zip" Biorreactor.exe Biorreactor.html LEEME.txt)
+(cd "$TMP_ZIP_DIR" && zip -q -9 "$PUBLIC_DIR/Biorreactor-Portable.zip" Biorreactor.exe Biorreactor.html README.md LEEME.txt)
 rm -rf "$TMP_ZIP_DIR"
 
 echo "Build complete:"

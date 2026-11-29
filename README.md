@@ -5,7 +5,7 @@ Aplicación web progresiva y host Windows para simular el diseño térmico e hid
 ## Descargas
 
 - [Ejecutable Windows x64](./public/Biorreactor.exe?raw=true)
-- [Paquete portátil](./public/Biorreactor-Portable.zip?raw=true)
+- [Paquete portátil](./public/Biorreactor-Portable.zip?raw=true) (incluye `README.md`, `LEEME.txt`, el EXE y el HTML)
 - [HTML autónomo](./public/Biorreactor.html?raw=true)
 
 El host requiere Windows x64 y WebView2 Runtime. El ejecutable no está firmado; SmartScreen puede mostrar una advertencia. Si descargaste el archivo de este repositorio, selecciona **Más información → Ejecutar de todas formas**. En equipos administrados esta opción puede estar bloqueada.
