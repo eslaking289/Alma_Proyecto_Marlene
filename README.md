@@ -53,6 +53,10 @@ No hay credenciales necesarias para el uso cliente documentado. `.env.example` c
 
 Trabaja en una rama propia, ejecuta build y lint, y documenta las validaciones realizadas.
 
+## Firma digital y SmartScreen
+
+El ejecutable actual no está firmado. El flujo manual `.github/workflows/sign-windows.yml` firma el binario en la rama `audit/cleanup-improvements` cuando se configuran en GitHub Actions los secretos `WINDOWS_SIGNING_CERTIFICATE_BASE64` (certificado PFX codificado en Base64) y `WINDOWS_SIGNING_CERTIFICATE_PASSWORD`. Usa un certificado de firma emitido por una autoridad de confianza; los certificados autofirmados no resuelven el aviso. Aun firmado, SmartScreen puede advertir hasta que el editor y los archivos acumulen reputación.
+
 ## Licencia y contacto
 
 - Licencia: [COMPLETAR].

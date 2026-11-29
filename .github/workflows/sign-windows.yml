@@ -1,0 +1,41 @@
+name: Firma el ejecutable Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Firmar y verificar el ejecutable
+        shell: pwsh
+        env:
+          WINDOWS_SIGNING_CERTIFICATE_BASE64: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_BASE64 }}
+          WINDOWS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_PASSWORD }}
+        run: |
+          if ($env:GITHUB_REF_NAME -ne 'audit/cleanup-improvements') { throw 'Ejecuta este flujo únicamente en audit/cleanup-improvements.' }
+          if (-not $env:WINDOWS_SIGNING_CERTIFICATE_BASE64 -or -not $env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD) { throw 'Configura los secretos de certificado requeridos en Settings > Secrets and variables > Actions.' }
+          $certPath = Join-Path $env:RUNNER_TEMP 'windows-code-signing.pfx'
+          [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:WINDOWS_SIGNING_CERTIFICATE_BASE64))
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $signtool) { throw 'No se encontró SignTool en el runner.' }
+          $exePath = 'public/Biorreactor.exe'
+          if (-not (Test-Path $exePath)) { throw "No existe el ejecutable esperado: $exePath" }
+          & $signtool sign /f $certPath /p $env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d 'Biorreactor Retro' /v $exePath
+          if ($LASTEXITCODE -ne 0) { throw 'SignTool no pudo firmar el ejecutable.' }
+          & $signtool verify /pa /all /v $exePath
+          if ($LASTEXITCODE -ne 0) { throw 'La verificación de Authenticode falló.' }
+          Remove-Item -LiteralPath $certPath -Force
+      - name: Publicar el binario firmado en esta rama
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- public/Biorreactor.exe
+          git commit -m 'build: sign Windows executable'
+          git push origin "HEAD:$env:GITHUB_REF_NAME"
